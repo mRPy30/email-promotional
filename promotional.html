@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Power Chinese New Year Promotion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            box-shadow: 0 0 40px rgba(0,0,0,0.08);
+        }
+        
+        /* Header */
+        .header {
+            background-image: 
+                linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url('https://solarpower.com.ph/assets/img/homepage-cover.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 30px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+        }
+        
+        .header img {
+            max-width: 280px;
+            height: auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* CNY Banner */
+        .cny-banner {
+            background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);
+            padding: 30px 30px;
+            text-align: center;
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cny-banner::before {
+            content: '🎊';
+            position: absolute;
+            font-size: 120px;
+            opacity: 0.1;
+            top: 50%;
+            left: 10%;
+            transform: translateY(-50%);
+        }
+        
+        .cny-banner::after {
+            content: '🎊';
+            position: absolute;
+            font-size: 120px;
+            opacity: 0.1;
+            top: 50%;
+            right: 10%;
+            transform: translateY(-50%);
+        }
+        
+        .cny-banner h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .discount-wrapper {
+            background: rgba(255,255,255,0.15);
+            border-radius: 15px;
+            padding: 25px 40px;
+            display: inline-block;
+            margin: 15px 0;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+            position: relative;
+        }
+        
+        .discount {
+            font-size: 64px;
+            font-weight: 900;
+            line-height: 1;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .cny-banner p {
+            font-size: 16px;
+            margin-top: 15px;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+        
+        /* Section */
+        .section {
+            padding: 40px 30px;
+        }
+        
+        .section-light {
+            background: linear-gradient(to bottom, #fafafa 0%, #ffffff 100%);
+        }
+        
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-align: center;
+            color: #1a4d2e;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+        
+        /* Products */
+        table.product-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .product-item {
+            width: 33.33%;
+            padding: 15px;
+            text-align: center;
+            vertical-align: top;
+        }
+        
+        .product-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 25px 15px;
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid #FFD700;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #FFD700 0%, #FFA500 100%);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        
+        .product-item img {
+            max-width: 70px;
+            height: auto;
+            margin-bottom: 20px;
+            border-radius: 50%;
+            padding: 15px;
+            background: linear-gradient(135deg, #1a4d2e 0%, #2d7a4f 100%);
+        }
+        
+        .product-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a4d2e;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .product-desc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            text-align: center;
+            flex-grow: 1;
+        }
+        
+        /* Payment Options */
+        .option-box {
+            background: linear-gradient(135deg, #1a4d2e 0%, #2d7a4f 100%);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #ffffff;
+            box-shadow: 0 8px 30px rgba(26, 77, 46, 0.3);
+        }
+        
+        .option-box h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+        
+        .option-box p {
+            font-size: 16px;
+            line-height: 1.7;
+            opacity: 0.95;
+        }
+        
+        /* Steps */
+        .steps {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+        }
+        
+        .step:hover {
+            transform: translateX(5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+        
+        .step:last-child {
+            margin-bottom: 0;
+        }
+        
+        .step-number {
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #1a4d2e 0%, #2d7a4f 100%);
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 22px;
+            margin-right: 20px;
+            box-shadow: 0 4px 10px rgba(26, 77, 46, 0.3);
+        }
+        
+        .step-content h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a4d2e;
+            margin-bottom: 5px;
+        }
+        
+        .step-content p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        /* Payment Methods */
+        .payment-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .payment-badge {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 15px 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .payment-badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+        
+        /* CTA */
+        .cta-section {
+            padding: 40px 30px;
+            text-align: center;
+            background: linear-gradient(to bottom, #ffffff 0%, #f9f9f9 100%);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);
+            color: #ffffff;
+            padding: 18px 50px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(196, 30, 58, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.4);
+        }
+        
+        .cta-subtext {
+            margin-top: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1a4d2e 0%, #2d7a4f 100%);
+            color: #ffffff;
+            padding: 35px 30px 25px;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .footer p {
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+        
+        .footer a {
+            color: #FFD700;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .footer a:hover {
+            color: #FFA500;
+        }
+        
+        .footer-logo {
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            margin: 20px 0;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .footer-links a {
+            margin: 0 15px;
+            color: #ffffff;
+            font-size: 15px;
+        }
+        
+        .footer-small {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+        
+        /* Animations */
+        @keyframes wiggle {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(-2deg);
+            }
+            75% {
+                transform: rotate(2deg);
+            }
+        }
+        
+        @keyframes dragon-fly {
+            0% {
+                left: -100px;
+                top: 20px;
+            }
+            25% {
+                top: -10px;
+            }
+            50% {
+                left: 50%;
+                top: 20px;
+            }
+            75% {
+                top: -10px;
+            }
+            100% {
+                left: calc(100% + 100px);
+                top: 20px;
+            }
+        }
+        
+        .discount {
+            display: inline-block;
+            animation: wiggle 1s ease-in-out infinite;
+        }
+        
+        .cny-banner {
+            position: relative;
+        }
+        
+        .flying-dragon {
+            position: absolute;
+            font-size: 60px;
+            animation: dragon-fly 8s linear infinite;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+            z-index: 10;
+        }
+        
+        /* Responsive */
+        @media only screen and (max-width: 600px) {
+            .section {
+                padding: 40px 20px;
+            }
+            
+            .header {
+                padding: 35px 20px;
+            }
+            
+            .cny-banner {
+                padding: 30px 20px;
+            }
+            
+            .section-title {
+                font-size: 26px;
+            }
+            
+            .product-item {
+                display: block;
+                width: 100%;
+                padding: 10px 0;
+                margin-bottom: 15px;
+            }
+            
+            .discount {
+                font-size: 48px;
+            }
+            
+            .discount-wrapper {
+                padding: 20px 30px;
+            }
+            
+            .payment-badge {
+                width: calc(50% - 10px);
+            }
+            
+            .payment-badge img {
+                max-width: 100%;
+            }
+            
+            .option-box {
+                padding: 30px 20px;
+            }
+            
+            .step {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        
+        <!-- Header -->
+        <div class="header">
+            <img src="https://solarpower.com.ph/assets/img/logo_no_background.png" alt="Solar Power Energy Corporation">
+        </div>
+        
+        <!-- CNY Banner -->
+        <div class="cny-banner">
+            <div class="flying-dragon">🐲</div>
+            <h2>🎉 Chinese New Year Special 🎉</h2>
+            <div class="discount-wrapper">
+                <div class="discount">10% OFF</div>
+            </div>
+            <p>Limited time offer on all solar solutions • Celebrate with savings!</p>
+        </div>
+        
+        <!-- Company Roles Section -->
+        <div class="section">
+            <h2 class="section-title">Why Choose Us</h2>
+            <p class="section-subtitle">Your Complete Solar Energy Partner</p>
+            
+            <table class="product-table">
+                <tr>
+                    <td class="product-item">
+                        <div class="product-card">
+                            <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800" alt="Seller">
+                            <div class="product-name">Seller</div>
+                            <div class="product-desc">High-quality solar components at competitive prices.</div>
+                        </div>
+                    </td>
+                    <td class="product-item">
+                        <div class="product-card">
+                            <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800" alt="Distributor">
+                            <div class="product-name">Distributor</div>
+                            <div class="product-desc">Reliable supply chain delivering Tier-1 technology.</div>
+                        </div>
+                    </td>
+                    <td class="product-item">
+                        <div class="product-card">
+                            <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800" alt="Installer">
+                            <div class="product-name">Installer</div>
+                            <div class="product-desc">Expert engineering and certified technical deployment.</div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- Payment Options -->
+        <div class="section section-light">
+            <h2 class="section-title">Flexible Financing</h2>
+            <p class="section-subtitle">Affordable solutions for your business</p>
+            
+            <div class="option-box">
+                <h3>💰 Rent-to-Own Program</h3>
+                <p>Power your business and reduce operational costs with our flexible rent-to-own solar solutions designed for industrial and commercial properties.</p>
+            </div>
+        </div>
+        
+        <!-- Install Now Pay Later -->
+        <div class="section">
+            <h2 class="section-title">Install Now, Pay Later</h2>
+            <p class="section-subtitle">Get started in 3 simple steps</p>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Book for Ocular Inspection</h4>
+                        <p>Schedule a free site assessment with our experts</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Get a Quote</h4>
+                        <p>Receive a customized proposal tailored to your needs</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Install & Pay Later</h4>
+                        <p>Start saving on electricity while paying over time</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cashless Transaction -->
+        <div class="section section-light">
+            <h2 class="section-title">Cashless Payments</h2>
+            <p class="section-subtitle">We accept multiple payment methods for your convenience</p>
+            
+            <div class="payment-grid">
+                <div class="payment-badge">
+                    <img src="https://solarpower.com.ph/assets/img/payments/BOC%20Logo.jpg" alt="Bank of China" style="height: 35px; width: auto;">
+                </div>
+                <div class="payment-badge">
+                    <img src="https://solarpower.com.ph/assets/img/payments/GCash-Logo.png" alt="GCash" style="height: 35px; width: auto;">
+                </div>
+                <div class="payment-badge">
+                    <img src="https://solarpower.com.ph/assets/img/payments/mastercard-logo.png" alt="Mastercard" style="height: 35px; width: auto;">
+                </div>
+                <div class="payment-badge">
+                    <img src="https://solarpower.com.ph/assets/img/payments/Unionbank_logo.png" alt="UnionBank" style="height: 35px; width: auto;">
+                </div>
+                <div class="payment-badge">
+                    <img src="https://solarpower.com.ph/assets/img/payments/Maya_logo.png" alt="Maya" style="height: 35px; width: auto;">
+                </div>
+            </div>
+        </div>
+        
+        <!-- CTA -->
+        <div class="cta-section">
+            <a href="https://solarpower.com.ph" class="cta-button">Get Started Today</a>
+            <p class="cta-subtext">🌟 Join hundreds of satisfied customers saving on energy costs</p>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-logo">
+                <p style="font-size: 24px; font-weight: 700; margin-bottom: 5px;">☀️ Solar Power Energy Corporation</p>
+                <p style="font-size: 14px; opacity: 0.9;">Your Trusted Solar Energy Partner</p>
+            </div>
+            
+            <div class="footer-links">
+                <a href="https://solarpower.com.ph">Website</a>
+                <a href="https://solarpower.com.ph">Facebook</a>
+                <a href="https://solarpower.com.ph">Instagram</a>
+            </div>
+            
+            <p><a href="https://solarpower.com.ph">www.solarpower.com.ph</a></p>
+            <p>Email: <a href="mailto:solar@solarpower.com.ph">solar@solarpower.com.ph</a></p>
+            
+            <p class="footer-small">
+                © 2025 Solar Power Energy Corporation. All rights reserved.<br>

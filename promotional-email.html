@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Power Chinese New Year Promotion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);
+            padding: 60px 40px;
+            text-align: center;
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .hero-title {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            border-radius: 15px;
+            padding: 20px 40px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+        }
+        
+        .hero-subtitle {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .hero-text {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+        
+        /* Feature Box */
+        .feature-box {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+        
+        .feature-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+            padding: 40px 30px;
+            color: #ffffff;
+        }
+        
+        .feature-label {
+            font-size: 36px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        
+        .feature-description {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .shop-button {
+            display: inline-block;
+            background-color: #FFA500;
+            color: #ffffff;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 4px;
+        }
+        
+        /* Split Section */
+        .split-section {
+            display: table;
+            width: 100%;
+        }
+        
+        .split-item {
+            display: table-cell;
+            width: 50%;
+            vertical-align: middle;
+        }
+        
+        .split-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+        
+        .split-content {
+            background-color: #FFA500;
+            color: #ffffff;
+            padding: 40px 30px;
+            height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .split-tag {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+        
+        .split-title {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        
+        .split-description {
+            font-size: 15px;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+        
+        .split-button {
+            display: inline-block;
+            background-color: #1a1a1a;
+            color: #ffffff;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 4px;
+            align-self: flex-start;
+        }
+        
+        /* Info Section */
+        .info-section {
+            background-color: #f9f9f9;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        
+        .info-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a4d2e;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        
+        .info-subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 40px;
+        }
+        
+        .info-grid {
+            display: table;
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .info-item {
+            display: table-cell;
+            width: 33.33%;
+            padding: 20px;
+            vertical-align: top;
+            text-align: center;
+        }
+        
+        .info-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+        
+        .info-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .info-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        
+        .info-desc {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background-color: #1a4d2e;
+            color: #ffffff;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        
+        .cta-title {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+        
+        .cta-text {
+            font-size: 16px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+        
+        .cta-button-large {
+            display: inline-block;
+            background-color: #FFA500;
+            color: #ffffff;
+            padding: 18px 50px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 50px;
+        }
+        
+        /* Social Section */
+        .social-section {
+            background-color: #ffffff;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .social-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .social-icon {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #FFA500;
+            color: #ffffff;
+            line-height: 40px;
+            font-size: 18px;
+            text-decoration: none;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #1a1a1a;
+            color: #f9f9f9;
+            padding: 30px 40px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+        
+        .footer a {
+            color: #FFA500;
+            text-decoration: none;
+        }
+
+        .payment-methods {
+            display: flex;
+            justify-content: flex-start;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .payment-badge {
+                background: rgba(255, 255, 255, 0.986);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 5px;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(10px);
+        }
+
+         .payment-badge img {
+    width: 50%;
+    height: 50%;
+    object-fit: cover;
+}
+        
+        /* Responsive */
+        @media only screen and (max-width: 600px) {
+            .hero {
+                padding: 40px 20px;
+            }
+            
+            .hero-title {
+                font-size: 36px;
+            }
+            
+            .split-item {
+                display: block;
+                width: 100%;
+            }
+            
+            .info-item {
+                display: block;
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            
+            .feature-overlay {
+                padding: 30px 20px;
+            }
+            
+            .split-content {
+                height: auto;
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-title">10% OFF</div>
+            <div class="hero-subtitle">Chinese New Year Special</div>
+            <div class="hero-text">Limited time offer on all solar solutions</div>
+        </div>
+        
+        <!-- Feature 1: Rent-to-Own -->
+        <div class="feature-box">
+            <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1200&q=80" alt="Solar Panels" class="feature-image">
+            <div class="feature-overlay">
+                <div class="feature-label">Rent-to-Own</div>
+                <div class="feature-description">Power your business with flexible payment options</div>
+                <a href="https://solarpower.com.ph" class="shop-button">Learn More</a>
+            </div>
+        </div>
+        
+        <!-- Split Section: Install Now Pay Later -->
+        <div class="split-section">
+            <div class="split-item">
+                <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80" alt="Installation" class="split-image">
+            </div>
+            <div class="split-item">
+                <div class="split-content">
+                    <div class="split-tag">Special Offer</div>
+                    <div class="split-title">Install Now, Pay Later</div>
+                    <div class="split-description">Get your solar system installed today and start paying in flexible installments</div>
+                    <a href="https://solarpower.com.ph" class="split-button">Get Started</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Info Section: Why Choose Us -->
+        <div class="info-section">
+            <div class="info-title">Why Choose Us</div>
+            <div class="info-subtitle">Your Complete Solar Energy Partner</div>
+            
+            <table class="info-grid">
+                <tr>
+                    <td class="info-item">
+                        <div class="info-icon">
+                            <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=200&q=80" alt="Seller">
+                        </div>
+                        <div class="info-name">Seller</div>
+                        <div class="info-desc">High-quality solar components at competitive prices</div>
+                    </td>
+                    <td class="info-item">
+                        <div class="info-icon">
+                            <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=200&q=80" alt="Distributor">
+                        </div>
+                        <div class="info-name">Distributor</div>
+                        <div class="info-desc">Reliable supply chain delivering Tier-1 technology</div>
+                    </td>
+                    <td class="info-item">
+                        <div class="info-icon">
+                            <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=200&q=80" alt="Installer">
+                        </div>
+                        <div class="info-name">Installer</div>
+                        <div class="info-desc">Expert engineering and certified deployment</div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- Feature 2: Cashless Payments -->
+        <div class="feature-box">
+            <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=1200&q=80" alt="Payment" class="feature-image">
+            <div class="feature-overlay">
+                <div class="feature-label">Cashless Payments</div>
+               <div class="payment-methods">
+                    <div class="payment-badge">
+                    <img src="https://solarpower.com.ph/assets/img/payments/BOC%20Logo.jpg" alt="Bank of China" style="height: 25px; width: auto;">
+                </div>
+                <div class="payment-badge">
+                    <img src="https://solarpower.com.ph/assets/img/payments/GCash-Logo.png" alt="GCash" style="height: 25px; width: auto;">
+                </div>
+                <div class="payment-badge">
+                    <img src="https://solarpower.com.ph/assets/img/payments/mastercard-logo.png" alt="Mastercard" style="height: 25px; width: auto;">
+                </div>
+                <div class="payment-badge">
+                    <img src="https://solarpower.com.ph/assets/img/payments/Unionbank_logo.png" alt="UnionBank" style="height: 25px; width: auto;">
+                </div>
+                <div class="payment-badge">
+                    <img src="https://solarpower.com.ph/assets/img/payments/Maya_logo.png" alt="Maya" style="height: 25px; width: auto;">
+                </div>
+                </div>
+                <a href="https://solarpower.com.ph" class="shop-button">View Options</a>
+            </div>
+        </div>
+        
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <div class="cta-title">Ready to Go Solar?</div>
+            <div class="cta-text">Join hundreds of satisfied customers saving on energy costs</div>
+            <a href="https://solarpower.com.ph" class="cta-button-large">Get Started Today</a>
+        </div>
+        
+        <!-- Social Section -->
+        <div class="social-section">
+            <div class="footer-logo"><img src="https://solarpower.com.ph/assets/img/logo_no_background.png" alt="LOGO" style="height: 100px; width: auto;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(10px);"></div>
+            <div class="social-title">FOLLOW ALONG WITH US</div>
+            <div class="social-icons">
+                <a href="https://solarpower.com.ph" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://solarpower.com.ph" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="https://solarpower.com.ph" class="social-icon"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            © 2025 Solar Power Energy Corporation<br>
+            Your Trusted Solar Energy Partner<br>
+            <a href="https://solarpower.com.ph">www.solarpower.com.ph</a> | <a href="mailto:solar@solarpower.com.ph">solar@solarpower.com.ph</a><br>
+            <br>
+            <a href="#">Unsubscribe</a>
+        </div>
+        
+    </div>
+</body>
+</html>
