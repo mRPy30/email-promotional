@@ -4,641 +4,432 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Solar Power CNY Special - 10% OFF</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Pathway+Gothic+One&family=Work+Sans:wght@400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root {
-            --emerald: #10B981;
-            --emerald-dark: #059669;
-            --crimson: #DC2626;
-            --gold: #FBBF24;
-            --charcoal: #1F2937;
-            --slate: #334155;
-            --off-white: #F9FAFB;
-        }
-        
-        * {
+        body {
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            background-color: #E5E7EB;
         }
         
-        body {
-            font-family: 'Work Sans', -apple-system, sans-serif;
-            background: #E5E7EB;
-            color: var(--charcoal);
-            line-height: 1.5;
+        table {
+            border-spacing: 0;
+            border-collapse: collapse;
         }
         
-        .email-wrapper {
-            max-width: 650px;
-            margin: 20px auto;
-            background: #ffffff;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        td {
+            padding: 0;
         }
         
-        /* Panel Grid Layout */
-        .panel-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-        }
-        
-        /* Individual Panel Styles */
-        .panel {
-            position: relative;
-            min-height: 550px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 40px 30px;
-            background-size: cover;
-            background-position: center;
-        }
-        
-        .panel::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.7) 100%);
-            z-index: 1;
-        }
-        
-        .panel-content {
-            position: relative;
-            z-index: 2;
-        }
-        
-        /* Panel 1: Limited Offer */
-        .panel-1 {
-            background-image: url('https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80');
-            background-color: var(--crimson);
-        }
-        
-        .panel-1 .badge {
-            background: var(--crimson);
-            color: white;
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 72px;
-            line-height: 0.9;
-            letter-spacing: 2px;
-            padding: 25px 20px;
-            border: 4px solid white;
-            display: inline-block;
-            transform: rotate(-2deg);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-            margin-bottom: 20px;
-        }
-        
-        .panel-1 h2 {
-            font-family: 'Pathway Gothic One', sans-serif;
-            font-size: 38px;
-            color: white;
-            text-transform: uppercase;
-            line-height: 1.1;
-            margin-bottom: 15px;
-            letter-spacing: 1px;
-        }
-        
-        .panel-1 .subtitle {
-            color: var(--gold);
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 20px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        
-        .panel-1 .expires {
-            color: white;
-            font-size: 14px;
-            font-weight: 600;
-            background: rgba(0,0,0,0.4);
-            padding: 12px 20px;
-            border-radius: 6px;
-            display: inline-block;
-            margin-top: 20px;
-        }
-        
-        .panel-1 .footer-text {
-            color: rgba(255,255,255,0.9);
-            font-size: 13px;
-            margin-top: auto;
-            padding-top: 30px;
-        }
-        
-        /* Panel 2: Rent to Own */
-        .panel-2 {
-            background: linear-gradient(165deg, var(--emerald) 0%, var(--emerald-dark) 100%);
-        }
-        
-        .panel-2::before {
-            background: none;
-        }
-        
-        .panel-2 .tag {
-            background: white;
-            color: var(--emerald-dark);
-            font-size: 12px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            padding: 8px 16px;
-            display: inline-block;
-            margin-bottom: 25px;
-            border-radius: 4px;
-        }
-        
-        .panel-2 h2 {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 56px;
-            color: white;
-            line-height: 0.95;
-            margin-bottom: 20px;
-            letter-spacing: 1px;
-        }
-        
-        .panel-2 p {
-            color: rgba(255,255,255,0.95);
-            font-size: 15px;
-            margin-bottom: 30px;
-            line-height: 1.6;
-        }
-        
-        .panel-2 .features {
-            list-style: none;
-            margin-bottom: 30px;
-        }
-        
-        .panel-2 .features li {
-            color: white;
-            font-size: 14px;
-            margin-bottom: 12px;
-            padding-left: 25px;
-            position: relative;
-        }
-        
-        .panel-2 .features li::before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            font-weight: bold;
-            color: var(--gold);
-        }
-        
-        .btn {
-            display: inline-block;
-            text-decoration: none;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            padding: 16px 32px;
-            border-radius: 6px;
-            transition: all 0.3s ease;
-            font-size: 14px;
-        }
-        
-        .btn-white {
-            background: white;
-            color: var(--emerald-dark);
-        }
-        
-        .btn-white:hover {
-            background: var(--gold);
-            color: var(--charcoal);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-        }
-        
-        /* Panel 3: Install Now */
-        .panel-3 {
-            background-image: url('https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80');
-            background-color: var(--slate);
-        }
-        
-        .panel-3 h2 {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 52px;
-            color: white;
-            line-height: 0.95;
-            margin-bottom: 15px;
-            letter-spacing: 1px;
-        }
-        
-        .panel-3 .highlight {
-            color: var(--gold);
-        }
-        
-        .panel-3 p {
-            color: rgba(255,255,255,0.9);
-            font-size: 15px;
-            margin-bottom: 25px;
-            line-height: 1.6;
-        }
-        
-        .btn-gold {
-            background: var(--gold);
-            color: var(--charcoal);
-        }
-        
-        .btn-gold:hover {
-            background: white;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-        }
-        
-        /* Full Width Sections */
-        .full-section {
-            padding: 60px 40px;
-            text-align: center;
-        }
-        
-        .why-choose {
-            background: var(--off-white);
-        }
-        
-        .why-choose h2 {
-            font-family: 'Pathway Gothic One', sans-serif;
-            font-size: 42px;
-            color: var(--charcoal);
-            margin-bottom: 15px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        
-        .why-choose .subtitle-text {
-            color: var(--slate);
-            font-size: 16px;
-            margin-bottom: 50px;
-        }
-        
-        .benefits-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 40px;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        
-        .benefit-card {
-            text-align: center;
-        }
-        
-        .benefit-icon {
-            width: 100px;
-            height: 100px;
-            margin: 0 auto 20px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 4px solid var(--emerald);
-            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.2);
-        }
-        
-        .benefit-icon img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        
-        .benefit-card h3 {
-            font-family: 'Pathway Gothic One', sans-serif;
-            font-size: 22px;
-            color: var(--charcoal);
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        
-        .benefit-card p {
-            color: var(--slate);
-            font-size: 14px;
-            line-height: 1.6;
-        }
-        
-        /* Payment Options Section */
-        .payment-section {
-            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); 
-            color: var(--charcoal);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .payment-section::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -20%;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(251, 191, 36, 0.2) 0%, transparent 70%);
-            border-radius: 50%;
-        }
-        
-        .payment-content {
-            position: relative;
-            z-index: 2;
-        }
-        
-        .payment-section h2 {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 48px;
-            margin-bottom: 15px;
-            letter-spacing: 2px;
-            color: var(--charcoal);
-        }
-        
-        .payment-section p {
-            font-size: 16px;
-            margin-bottom: 35px;
-            color: var(--slate);
-        }
-        
-        .payment-methods {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 20px;
-            margin-bottom: 40px;
-            flex-wrap: wrap;
-        }
-        
-        .payment-badge {
-            background: white;
-            padding: 15px 25px;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 100px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        
-        .payment-badge:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-        }
-        
-        .payment-badge img {
-            height: 30px;
-            width: auto;
+        img {
+            border: 0;
+            display: block;
             max-width: 100%;
-            object-fit: contain;
         }
         
-        .btn-large {
-            padding: 20px 50px;
-            font-size: 16px;
-            border-radius: 50px;
-            background: var(--emerald);
-            color: white;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            transition: all 0.3s ease;
-        }
-        
-        .btn-large:hover {
-            background: var(--emerald-dark);
-            transform: scale(1.05);
-            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.3);
-        }
-        
-        /* Footer */
-        .footer {
-            background: var(--charcoal);
-            color: rgba(255,255,255,0.8);
-            padding: 40px;
-            text-align: center;
-            font-size: 13px;
-            line-height: 1.8;
-        }
-        
-        .footer-logo {
-            margin-bottom: 20px;
-        }
-        
-        .footer-logo img {
-            height: 80px;
-            width: auto;
-            background: rgba(255, 255, 255, 0.9);
-            padding: 15px 30px;
-            border-radius: 8px;
-        }
-        
-        .footer a {
-            color: var(--gold);
+        a {
             text-decoration: none;
-            transition: color 0.3s;
-        }
-        
-        .footer a:hover {
-            color: white;
-        }
-        
-        .social-icons {
-            margin: 25px 0;
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-        }
-        
-        .social-icon {
-            width: 40px;
-            height: 40px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-decoration: none;
-            transition: all 0.3s;
-            font-size: 18px;
-        }
-        
-        .social-icon:hover {
-            background: var(--emerald);
-            transform: translateY(-3px);
         }
         
         /* Responsive */
-        @media (max-width: 768px) {
-            .panel-grid {
-                grid-template-columns: 1fr;
+        @media only screen and (max-width: 600px) {
+            .panel-cell {
+                display: block !important;
+                width: 100% !important;
             }
             
-            .panel {
-                min-height: 450px;
+            .badge {
+                font-size: 56px !important;
             }
             
-            .benefits-grid {
-                grid-template-columns: 1fr;
-                gap: 30px;
+            .panel-title {
+                font-size: 32px !important;
             }
             
-            .panel-1 .badge {
-                font-size: 56px;
-            }
-            
-            .panel-2 h2,
-            .panel-3 h2 {
-                font-size: 42px;
-            }
-            
-            .payment-methods {
-                gap: 15px;
+            .benefit-cell {
+                display: block !important;
+                width: 100% !important;
+                margin-bottom: 20px;
             }
             
             .payment-badge {
-                padding: 12px 20px;
-                min-width: 80px;
-            }
-            
-            .payment-badge img {
-                height: 25px;
+                display: block !important;
+                margin: 10px auto !important;
             }
         }
     </style>
 </head>
-<body>
-    <div class="email-wrapper">
-        
-        <!-- Three Column Panel Grid -->
-        <div class="panel-grid">
-            
-            <!-- Panel 1: Limited Time Offer -->
-            <div class="panel panel-1">
-                <div class="panel-content">
-                    <div class="badge">10% OFF</div>
-                    <h2>Limited Time<br>Offer</h2>
-                    <div class="subtitle">Chinese New Year Special</div>
-                    <div class="expires">SPECIAL PACKAGE OFFER!</div>
-                </div>
-                <div class="panel-content footer-text">
-                    What are you waiting for?<br>
-                    Get now!
-                </div>
-            </div>
-            
-            <!-- Panel 2: Rent to Own -->
-            <div class="panel panel-2">
-                <div class="panel-content">
-                    <div class="tag">Flexible Plans</div>
-                    <h2>Rent-to-Own Solar</h2>
-                    <p>Power your business with zero upfront costs and flexible payment options tailored to your needs.</p>
+<body style="margin: 0; padding: 0; background-color: #E5E7EB;">
+    
+    <!-- Main Container -->
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #E5E7EB;">
+        <tr>
+            <td align="center" style="padding: 20px 0;">
+                
+                <!-- Email Wrapper -->
+                <table width="600" cellpadding="0" cellspacing="0" border="0" style="background-color: #ffffff; max-width: 600px; box-shadow: 0 20px 60px rgba(0,0,0,0.15);">
                     
-                    <ul class="features">
-                        <li>No initial investment required</li>
-                        <li>Flexible payment terms</li>
-                        <li>Own after final payment</li>
-                        <li>Immediate energy savings</li>
-                    </ul>
+                    <!-- Three Column Panels -->
+                    <tr>
+                        <td>
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                    
+                                    <!-- Panel 1: 10% OFF -->
+                                    <td class="panel-cell" width="33.33%" valign="top" style="background-image: url('https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80'); background-size: cover; background-position: center; background-color: #DC2626; position: relative;">
+                                        <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                            <tr>
+                                                <td style="padding: 40px 30px; background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.7) 100%); min-height: 550px;">
+                                                    <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                                        <tr>
+                                                            <td>
+                                                                <!-- Badge -->
+                                                                <table cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 20px;">
+                                                                    <tr>
+                                                                        <td class="badge" style="background-color: #DC2626; color: #ffffff; font-size: 72px; font-weight: 900; line-height: 0.9; letter-spacing: 2px; padding: 25px 20px; border: 4px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.4); transform: rotate(-2deg);">
+                                                                            10% OFF
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
+                                                                
+                                                                <!-- Title -->
+                                                                <h2 class="panel-title" style="font-size: 38px; color: #ffffff; text-transform: uppercase; line-height: 1.1; margin: 0 0 15px 0; letter-spacing: 1px; font-weight: 400;">
+                                                                    LIMITED TIME<br>OFFER
+                                                                </h2>
+                                                                
+                                                                <!-- Subtitle -->
+                                                                <div style="color: #FBBF24; font-size: 18px; font-weight: 600; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;">
+                                                                    Chinese New Year Special
+                                                                </div>
+                                                                
+                                                                <!-- Expires Badge -->
+                                                                <div style="color: white; font-size: 14px; font-weight: 600; background: rgba(0,0,0,0.4); padding: 12px 20px; border-radius: 6px; display: inline-block; margin-top: 20px;">
+                                                                    SPECIAL PACKAGE OFFER!
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="padding-top: 100px;">
+                                                                <div style="color: rgba(255,255,255,0.9); font-size: 13px;">
+                                                                    What are you waiting for?<br>
+                                                                    Get now!
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                    
+                                    <!-- Panel 2: Rent to Own -->
+                                    <td class="panel-cell" width="33.33%" valign="top" style="background: linear-gradient(165deg, #10B981 0%, #059669 100%);">
+                                        <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                            <tr>
+                                                <td style="padding: 40px 30px; min-height: 550px;">
+                                                    <!-- Tag -->
+                                                    <table cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 25px;">
+                                                        <tr>
+                                                            <td style="background: white; color: #059669; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; padding: 8px 16px; border-radius: 4px;">
+                                                                Flexible Plans
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                    
+                                                    <!-- Title -->
+                                                    <h2 class="panel-title" style="font-size: 56px; color: white; line-height: 0.95; margin: 0 0 20px 0; letter-spacing: 1px; font-weight: 900;">
+                                                        RENT-TO-OWN SOLAR
+                                                    </h2>
+                                                    
+                                                    <!-- Description -->
+                                                    <p style="color: rgba(255,255,255,0.95); font-size: 15px; margin: 0 0 30px 0; line-height: 1.6;">
+                                                        Power your business with zero upfront costs and flexible payment options tailored to your needs.
+                                                    </p>
+                                                    
+                                                    <!-- Features List -->
+                                                    <table cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 30px;">
+                                                        <tr>
+                                                            <td style="color: white; font-size: 14px; padding: 6px 0; padding-left: 25px; position: relative;">
+                                                                <span style="position: absolute; left: 0; font-weight: bold; color: #FBBF24;">✓</span>
+                                                                No initial investment required
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="color: white; font-size: 14px; padding: 6px 0; padding-left: 25px; position: relative;">
+                                                                <span style="position: absolute; left: 0; font-weight: bold; color: #FBBF24;">✓</span>
+                                                                Flexible payment terms
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="color: white; font-size: 14px; padding: 6px 0; padding-left: 25px; position: relative;">
+                                                                <span style="position: absolute; left: 0; font-weight: bold; color: #FBBF24;">✓</span>
+                                                                Own after final payment
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="color: white; font-size: 14px; padding: 6px 0; padding-left: 25px; position: relative;">
+                                                                <span style="position: absolute; left: 0; font-weight: bold; color: #FBBF24;">✓</span>
+                                                                Immediate energy savings
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                    
+                                                    <!-- Button -->
+                                                    <table cellpadding="0" cellspacing="0" border="0">
+                                                        <tr>
+                                                            <td>
+                                                                <a href="https://solarpower.com.ph" style="display: inline-block; background: white; color: #059669; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 16px 32px; border-radius: 6px; font-size: 14px; text-decoration: none;">
+                                                                    Learn More
+                                                                </a>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                    
+                                    <!-- Panel 3: Install Now Pay Later -->
+                                    <td class="panel-cell" width="33.33%" valign="top" style="background-image: url('https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80'); background-size: cover; background-position: center; background-color: #334155;">
+                                        <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                            <tr>
+                                                <td style="padding: 40px 30px; background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.7) 100%); min-height: 550px;">
+                                                    <!-- Title -->
+                                                    <h2 class="panel-title" style="font-size: 52px; color: white; line-height: 0.95; margin: 0 0 15px 0; letter-spacing: 1px; font-weight: 900;">
+                                                        INSTALL NOW<br><span style="color: #FBBF24;">PAY LATER</span>
+                                                    </h2>
+                                                    
+                                                    <!-- Description -->
+                                                    <p style="color: rgba(255,255,255,0.9); font-size: 15px; margin: 0 0 25px 0; line-height: 1.6;">
+                                                        Get your solar system installed today and start saving immediately with our flexible financing.
+                                                    </p>
+                                                    
+                                                    <!-- Button -->
+                                                    <table cellpadding="0" cellspacing="0" border="0">
+                                                        <tr>
+                                                            <td>
+                                                                <a href="https://solarpower.com.ph" style="display: inline-block; background: #FBBF24; color: #1F2937; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 16px 32px; border-radius: 6px; font-size: 14px; text-decoration: none;">
+                                                                    Get Started
+                                                                </a>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                    
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
                     
-                    <a href="https://solarpower.com.ph" class="btn btn-white">Learn More</a>
-                </div>
-            </div>
-            
-            <!-- Panel 3: Install Now Pay Later -->
-            <div class="panel panel-3">
-                <div class="panel-content">
-                    <h2>Install Now<br><span class="highlight">Pay Later</span></h2>
-                    <p>Get your solar system installed today and start saving immediately with our flexible financing.</p>
-                    <a href="https://solarpower.com.ph" class="btn btn-gold">Get Started</a>
-                </div>
-            </div>
-            
-        </div>
-        
-        <!-- Why Choose Us Section -->
-        <div class="full-section why-choose">
-            <h2>Why Choose Us</h2>
-            <p class="subtitle-text">Your Complete Solar Energy Partner</p>
-            
-            <div class="benefits-grid">
-                <div class="benefit-card">
-                    <div class="benefit-icon">
-                        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=200&q=80" alt="Seller">
-                    </div>
-                    <h3>Seller</h3>
-                    <p>High-quality solar components at competitive prices with industry-leading warranties</p>
-                </div>
-                
-                <div class="benefit-card">
-                    <div class="benefit-icon">
-                        <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=200&q=80" alt="Distributor">
-                    </div>
-                    <h3>Distributor</h3>
-                    <p>Reliable supply chain delivering Tier-1 technology from trusted manufacturers</p>
-                </div>
-                
-                <div class="benefit-card">
-                    <div class="benefit-icon">
-                        <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=200&q=80" alt="Installer">
-                    </div>
-                    <h3>Installer</h3>
-                    <p>Expert engineering and certified deployment by experienced professionals</p>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Payment Options Section -->
-        <div class="full-section payment-section">
-            <div class="payment-content">
-                <h2>Cashless Payment Options</h2>
-                <p>We accept all major payment methods for your convenience</p>
-                
-                <div class="payment-methods">
-                    <div class="payment-badge">
-                        <img src="https://solarpower.com.ph/assets/img/payments/BOC%20Logo.jpg" alt="Bank of China">
-                    </div>
-                    <div class="payment-badge">
-                        <img src="https://solarpower.com.ph/assets/img/payments/GCash-Logo.png" alt="GCash">
-                    </div>
-                    <div class="payment-badge">
-                        <img src="https://solarpower.com.ph/assets/img/payments/mastercard-logo.png" alt="Mastercard">
-                    </div>
-                    <div class="payment-badge">
-                        <img src="https://solarpower.com.ph/assets/img/payments/Unionbank_logo.png" alt="UnionBank">
-                    </div>
-                    <div class="payment-badge">
-                        <img src="https://solarpower.com.ph/assets/img/payments/Maya_logo.png" alt="Maya">
-                    </div>
-                </div>
-                
-                <a href="https://solarpower.com.ph" class="btn btn-large">Start Saving Today</a>
-            </div>
-        </div>
-        
-        <!-- Footer -->
-        <div class="footer">
-            <div class="footer-logo">
-                <img src="https://solarpower.com.ph/assets/img/logo_no_background.png" alt="Solar Power Energy Corporation">
-            </div>
-            
-            <div class="social-icons">
-                <a href="https://www.facebook.com/solarpower" class="social-icon"><i class="fab fa-facebook-f"></i></a>
-                <a href="https://www.instagram.com/solarpower" class="social-icon"><i class="fab fa-instagram"></i></a>
-                <a href="https://www.tiktok.com/@solarpower" class="social-icon"><i class="fab fa-tiktok"></i></a>
-            </div>
-            
-            <p>
-                © 2025 SolarPower Energy Corporation<br>
-                Your Trusted Solar Energy Partner<br>
-                <a href="https://solarpower.com.ph">www.solarpower.com.ph</a> | 
-                <a href="mailto:solar@solarpower.com.ph">solar@solarpower.com.ph</a>
-            </p>
-            
-            <p style="margin-top: 20px; opacity: 0.6;">
-                <a href="#">Unsubscribe</a> | <a href="#">View in Browser</a>
-            </p>
-        </div>
-        
-    </div>
-</body>
-</html>
+                    <!-- Why Choose Us Section -->
+                    <tr>
+                        <td style="padding: 60px 40px; text-align: center; background-color: #F9FAFB;">
+                            <h2 style="font-size: 42px; color: #1F2937; margin: 0 0 15px 0; text-transform: uppercase; letter-spacing: 1px; font-weight: 400;">
+                                WHY CHOOSE US
+                            </h2>
+                            <p style="color: #334155; font-size: 16px; margin: 0 0 50px 0;">
+                                Your Complete Solar Energy Partner
+                            </p>
+                            
+                            <!-- Benefits Grid -->
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                    <td class="benefit-cell" width="33.33%" valign="top" align="center" style="padding: 0 20px;">
+                                        <table cellpadding="0" cellspacing="0" border="0">
+                                            <tr>
+                                                <td align="center">
+                                                    <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=200&q=80" alt="Seller" style="width: 100px; height: 100px; border-radius: 50%; border: 4px solid #10B981; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.2); margin-bottom: 20px;">
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td align="center">
+                                                    <h3 style="font-size: 22px; color: #1F2937; margin: 0 0 10px 0; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 400;">
+                                                        SELLER
+                                                    </h3>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td align="center">
+                                                    <p style="color: #334155; font-size: 14px; margin: 0; line-height: 1.6;">
+                                                        High-quality solar components at competitive prices with industry-leading warranties
+                                                    </p>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                    
+                                    <td class="benefit-cell" width="33.33%" valign="top" align="center" style="padding: 0 20px;">
+                                        <table cellpadding="0" cellspacing="0" border="0">
+                                            <tr>
+                                                <td align="center">
+                                                    <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=200&q=80" alt="Distributor" style="width: 100px; height: 100px; border-radius: 50%; border: 4px solid #10B981; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.2); margin-bottom: 20px;">
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td align="center">
+                                                    <h3 style="font-size: 22px; color: #1F2937; margin: 0 0 10px 0; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 400;">
+                                                        DISTRIBUTOR
+                                                    </h3>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td align="center">
+                                                    <p style="color: #334155; font-size: 14px; margin: 0; line-height: 1.6;">
+                                                        Reliable supply chain delivering Tier-1 technology from trusted manufacturers
+                                                    </p>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                    
+                                    <td class="benefit-cell" width="33.33%" valign="top" align="center" style="padding: 0 20px;">
+                                        <table cellpadding="0" cellspacing="0" border="0">
+                                            <tr>
+                                                <td align="center">
+                                                    <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=200&q=80" alt="Installer" style="width: 100px; height: 100px; border-radius: 50%; border: 4px solid #10B981; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.2); margin-bottom: 20px;">
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td align="center">
+                                                    <h3 style="font-size: 22px; color: #1F2937; margin: 0 0 10px 0; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 400;">
+                                                        INSTALLER
+                                                    </h3>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td align="center">
+                                                    <p style="color: #334155; font-size: 14px; margin: 0; line-height: 1.6;">
+                                                        Expert engineering and certified deployment by experienced professionals
+                                                    </p>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    
+                    <!-- Payment Options Section -->
+                    <tr>
+                        <td style="padding: 60px 40px; text-align: center; background-color: #fef3c7;">
+                            <h2 style="font-size: 48px; color: #2c3e50; margin: 0 0 15px 0; letter-spacing: 2px; font-weight: 900;">
+                                CASHLESS PAYMENT OPTIONS
+                            </h2>
+                            <p style="color: #2c3e50; font-size: 16px; margin: 0 0 35px 0;">
+                                We accept all major payment methods for your convenience
+                            </p>
+                            
+                            <!-- Payment Badges in White Container -->
+                            <table align="center" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 40px; background-color: white; border-radius: 15px; padding: 25px 40px;">
+                                <tr>
+                                    <td style="padding: 10px 20px;">
+                                        <img src="https://solarpower.com.ph/assets/img/payments/BOC%20Logo.jpg" alt="Bank of Commerce" style="height: 30px; width: auto; display: block;">
+                                    </td>
+                                    <td style="padding: 10px 20px;">
+                                        <img src="https://solarpower.com.ph/assets/img/payments/GCash-Logo.png" alt="GCash" style="height: 30px; width: auto; display: block;">
+                                    </td>
+                                    <td style="padding: 10px 20px;">
+                                        <img src="https://solarpower.com.ph/assets/img/payments/mastercard-logo.png" alt="Mastercard" style="height: 30px; width: auto; display: block;">
+                                    </td>
+                                    <td style="padding: 10px 20px;">
+                                        <img src="https://solarpower.com.ph/assets/img/payments/Unionbank_logo.png" alt="UnionBank" style="height: 30px; width: auto; display: block;">
+                                    </td>
+                                    <td style="padding: 10px 20px;">
+                                        <img src="https://solarpower.com.ph/assets/img/payments/Maya_logo.png" alt="Maya" style="height: 30px; width: auto; display: block;">
+                                    </td>
+                                </tr>
+                            </table>
+                            
+                            <!-- CTA Button -->
+                            <table align="center" cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                    <td style="background: #10B981; border-radius: 50px;">
+                                        <a href="https://solarpower.com.ph" style="display: inline-block; color: white; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 20px 50px; font-size: 16px; text-decoration: none;">
+                                            Start Saving Today
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    
+                    <!-- Footer -->
+                    <tr>
+                        <td style="padding: 50px 40px; text-align: center; background-color: #3a4f5c; color: rgba(255,255,255,0.8); font-size: 13px; line-height: 1.8;">
+                            <!-- Logo -->
+                            <table align="center" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 35px;">
+                                <tr>
+                                    <td style="background-color: #ecf0f1; padding: 20px 35px; border-radius: 12px;">
+                                        <img src="https://solarpower.com.ph/assets/img/logo_no_background.png" alt="Solar Power Energy Corporation" width="220" style="display: block; height: auto; max-width: 220px;">
+                                    </td>
+                                </tr>
+                            </table>
+                            
+                            <!-- Social Icons -->
+                            <table align="center" cellpadding="0" cellspacing="0" border="0" style="margin: 30px auto;">
+                                <tr>
+                                    <td style="padding: 0 10px;">
+                                        <a href="https://www.facebook.com/p/SolarPower-Energy-Corporation-61578373983187/" style="text-decoration: none; display: block;">
+                                            <table cellpadding="0" cellspacing="0" border="0">
+                                                <tr>
+                                                    <td style="background-color: rgba(255,255,255,0.1); border-radius: 10px; padding: 10px; text-align: center;">
+                                                        <img src="https://cdn-icons-png.flaticon.com/512/124/124010.png" alt="Facebook" width="28" height="28" style="display: block; border: 0; filter: brightness(0) saturate(100%) invert(79%) sepia(48%) saturate(1385%) hue-rotate(358deg) brightness(101%) contrast(97%);">
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </a>
+                                    </td>
+                                    <td style="padding: 0 10px;">
+                                        <a href="https://www.instagram.com/solarpowerenergycorporation/" style="text-decoration: none; display: block;">
+                                            <table cellpadding="0" cellspacing="0" border="0">
+                                                <tr>
+                                                    <td style="background-color: rgba(255,255,255,0.1); border-radius: 10px; padding: 10px; text-align: center;">
+                                                        <img src="https://cdn-icons-png.flaticon.com/512/87/87390.png" alt="Instagram" width="28" height="28" style="display: block; border: 0; filter: brightness(0) saturate(100%) invert(79%) sepia(48%) saturate(1385%) hue-rotate(358deg) brightness(101%) contrast(97%);">
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </a>
+                                    </td>
+                                    <td style="padding: 0 10px;">
+                                        <a href="https://www.tiktok.com/@solarpower.energy" style="text-decoration: none; display: block;">
+                                            <table cellpadding="0" cellspacing="0" border="0">
+                                                <tr>
+                                                    <td style="background-color: rgba(255,255,255,0.1); border-radius: 10px; padding: 10px; text-align: center;">
+                                                        <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok" width="28" height="28" style="display: block; border: 0; filter: brightness(0) saturate(100%) invert(79%) sepia(48%) saturate(1385%) hue-rotate(358deg) brightness(101%) contrast(97%);">
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+                            
+                            <table align="center" cellpadding="0" cellspacing="0" border="0" style="margin-top: 30px;">
+                                <tr>
+                                    <td>
+                                        <p style="margin: 0 0 5px 0; padding: 0; color: rgba(255,255,255,0.9);">
+                                            © 2025 SolarPower Energy Corporation
+                                        </p>
+                                        <p style="margin: 0 0 15px 0; padding: 0; color: rgba(255,255,255,0.9);">
+                                            Your Trusted Solar Energy Partner
+                                        </p>
+                                        <p style="margin: 0 0 25px 0; padding: 0; color: rgba(255,255,255,0.9);">
+                                            <a href="https://solarpower.com.ph" style="color: #FDB813; text-decoration: none;">www.solarpower.com.ph</a> | 
+                                            <a href="/cdn-cgi/l/email-protection#2e5d41424f5c6e5d41424f5c5e41594b5c004d4143005e46" style="color: #FDB813; text-decoration: none;"><span class="__cf_email__" data-cfemail="ddaeb2b1bcaf9daeb2b1bcafadb2aab8aff3beb2b0f3adb5">[email&#160;protected]</span></a>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <p style="margin: 0; padding: 0; color: rgba(255,255,255,0.9);">
+                                            <a href="#" style="color: #FDB813; text-decoration: none;">Unsubscribe</a> | 
+                                            <a href="#" style="color: #FDB813; text-decoration: none;">View in Browser</a>
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
